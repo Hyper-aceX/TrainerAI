@@ -1,103 +1,111 @@
-import Image from "next/image";
+import React from 'react'
+import Link from 'next/link'
+import ScrollAnimations from '@/components/ScrollAnimations'
+import Footer from '@/components/Footer'
 
-export default function Home() {
+const HomePage = () => {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+    <div className="bg-black text-white relative overflow-hidden min-h-screen">
+      {/* background grid */}
+      {/* Background grid lines only (dots removed) */}
+  <div className="pointer-events-none absolute inset-0 animate-grid-float" aria-hidden>
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: [
+              'linear-gradient(rgba(255,255,255,0.11) 1px, transparent 1px)',
+              'linear-gradient(90deg, rgba(255,255,255,0.11) 1px, transparent 1px)'
+            ].join(', '),
+            backgroundSize: '40px 40px, 40px 40px'
+          }}
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      </div>
+      {/* cyberpunk lines + glows */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <div className="absolute -top-40 -left-56 w-[1000px] h-[1000px] rotate-[18deg] opacity-[0.07] animate-diag-fast">
+          <div className="w-full h-full bg-[repeating-linear-gradient(135deg,transparent_0,transparent_16px,rgba(99,102,241,0.25)_16px,rgba(236,72,153,0.25)_17px)]" />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <div className="absolute top-72 -right-72 w-[1100px] h-[1100px] -rotate-6 opacity-[0.05] animate-diag-slow">
+          <div className="w-full h-full bg-[repeating-linear-gradient(115deg,transparent_0,transparent_22px,rgba(236,72,153,0.18)_22px,rgba(99,102,241,0.18)_23px)]" />
+        </div>
+        {/* vertical rails */}
+        <div className="hidden md:block absolute left-[28%] top-0 h-full w-px bg-gradient-to-b from-transparent via-indigo-500/20 to-transparent" />
+        <div className="hidden md:block absolute right-[22%] top-0 h-full w-px bg-gradient-to-b from-transparent via-fuchsia-500/15 to-transparent" />
+        {/* corner frame lines */}
+        <div className="absolute top-0 left-0 w-64 h-64">
+          <div className="absolute top-10 left-10 h-px w-48 bg-gradient-to-r from-indigo-400/0 via-indigo-400/60 to-indigo-400/0" />
+          <div className="absolute top-10 left-10 w-px h-48 bg-gradient-to-b from-indigo-400/0 via-indigo-400/60 to-indigo-400/0" />
+          <div className="absolute top-28 left-10 h-px w-36 bg-gradient-to-r from-fuchsia-400/0 via-fuchsia-400/50 to-fuchsia-400/0" />
+        </div>
+        <div className="absolute bottom-0 right-0 w-72 h-72">
+          <div className="absolute bottom-14 right-14 h-px w-56 bg-gradient-to-l from-fuchsia-500/0 via-fuchsia-500/60 to-fuchsia-500/0" />
+          <div className="absolute bottom-14 right-14 w-px h-56 bg-gradient-to-t from-fuchsia-500/0 via-fuchsia-500/60 to-fuchsia-500/0" />
+          <div className="absolute bottom-36 right-14 h-px w-44 bg-gradient-to-l from-indigo-400/0 via-indigo-400/50 to-indigo-400/0" />
+        </div>
+  {/* scanline removed per request */}
+        {/* glow orbs (avoid center CTA) */}
+        <div className="absolute top-[-120px] left-[-80px] w-[520px] h-[520px] bg-fuchsia-500/10 blur-3xl rounded-full" />
+        <div className="absolute top-[15%] right-[-160px] w-[560px] h-[560px] bg-indigo-500/10 blur-3xl rounded-full" />
+        <div className="absolute bottom-[30%] left-[-200px] w-[520px] h-[520px] bg-violet-500/8 blur-3xl rounded-full" />
+      </div>
+
+      {/* Hero Section */}
+      <section className="flex flex-col items-center justify-center min-h-screen px-8 sm:px-12 lg:px-16 relative z-10">
+        <div className="max-w-4xl mx-auto text-center space-y-10">
+          
+          {/* Main Header */}
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-wider leading-tight">
+            TRANSFORM YOUR BODY
+            <br />
+            WITH ADVANCED AI
+          </h1>
+          
+          {/* Description */}
+          <p className="text-lg sm:text-xl font-light text-gray-300 max-w-2xl mx-auto leading-relaxed tracking-wide">
+            Experience the future of fitness with personalized workout programs 
+            crafted by artificial intelligence, tailored specifically to your goals, 
+            fitness level, and preferences.
+          </p>
+          
+          {/* Stats */}
+          <div className="flex flex-col sm:flex-row items-center justify-start sm:justify-start sm:ml-8 lg:ml-3 space-y-4 sm:space-y-0 sm:space-x-15 lg:space-x-26 py-4">
+            <div className="text-center">
+              <div className="text-2xl font-light tracking-widest">500+</div>
+              <div className="text-sm font-light text-gray-400 tracking-widest uppercase">Active Users</div>
+            </div>
+            <div className="hidden sm:block w-px h-12 bg-white"></div>
+            <div className="text-center">
+              <div className="text-2xl font-light tracking-widest">100%</div>
+              <div className="text-sm font-light text-gray-400 tracking-widest uppercase">Personalized</div>
+            </div>
+            <div className="hidden sm:block w-px h-12 bg-white"></div>
+            <div className="text-center">
+              <div className="text-2xl font-light tracking-widest">AI</div>
+              <div className="text-sm font-light text-gray-400 tracking-widest uppercase">Powered</div>
+            </div>
+          </div>
+          
+          {/* CTA Button */}
+          <div className="pt-8">
+            <Link href="/generate-program">
+              <button className="bg-white text-black px-12 py-4 font-medium text-sm uppercase tracking-widest hover:bg-gray-200 transition-colors duration-300 border border-white">
+                GET STARTED
+              </button>
+            </Link>
+          </div>
+          
+        </div>
+      </section>
+
+      {/* Client-side scroll animations */}
+      <ScrollAnimations />
+      
+      {/* Footer */}
+      <div className="relative z-30 mt-16 sm:mt-20 lg:mt-24">
+        <Footer />
+      </div>
     </div>
-  );
+  )
 }
+
+export default HomePage
